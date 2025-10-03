@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APA Made Easy - Student Quick Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            background: #ecf0f1;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .nav-tab:hover {
+            background: #d5dbdb;
+            transform: translateY(-2px);
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .checklist {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .checklist h4 {
+            color: #28a745;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .checklist ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .checklist li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .example-box {
+            background: #e8f4f8;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .example-box h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .mistake-box {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .mistake-box h4 {
+            color: #e53e3e;
+            margin-bottom: 15px;
+        }
+        
+        .correct {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .incorrect {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #e17055;
+        }
+        
+        .tip-box h4 {
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+        
+        .help-section {
+            background: #f1f3f4;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .help-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 25px;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            background: transparent;
+        }
+        
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                min-width: unset;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>APA Made Easy</h1>
+            <p>Quick Reference Guide for Students | York Technical College</p>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Search for citation help, formatting rules, examples..." oninput="searchContent()">
+        </div>
+        
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('format')">Paper Format</button>
+            <button class="nav-tab" onclick="showSection('intext')">In-Text Citations</button>
+            <button class="nav-tab" onclick="showSection('references')">References Page</button>
+            <button class="nav-tab" onclick="showSection('examples')">Examples</button>
+            <button class="nav-tab" onclick="showSection('mistakes')">Common Mistakes</button>
+            <button class="nav-tab" onclick="showSection('help')">Get Help</button>
+        </nav>
+        
+        <main>
+            <section id="format" class="content-section active">
+                <h2 class="section-title">APA Paper Format</h2>
+                
+                <div class="checklist">
+                    <h4>Basic Setup Checklist</h4>
+                    <ul>
+                        <li>12-point Times New Roman OR 11-point Calibri/Arial font</li>
+                        <li>Double-space throughout entire paper</li>
+                        <li>1-inch margins on all sides</li>
+                        <li>Page numbers in top right corner of every page</li>
+                        <li>Left-align text (don't justify)</li>
+                    </ul>
+                </div>
+                
+                <div class="checklist">
+                    <h4>Title Page Requirements</h4>
+                    <ul>
+                        <li>Paper title (bold, centered)</li>
+                        <li>Your name</li>
+                        <li>York Technical College</li>
+                        <li>Course number and name</li>
+                        <li>Instructor name</li>
+                        <li>Assignment due date</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>💡 Student Paper Tip</h4>
+                    <p>Good news! For most student papers, you don't need a running head. Just put page numbers in the top right corner of each page.</p>
+                </div>
+            </section>
+            
+            <section id="intext" class="content-section">
+                <h2 class="section-title">In-Text Citations</h2>
+                
+                <div class="tip-box">
+                    <h4>🎯 Remember: APA = "Always Put Age"</h4>
+                    <p>The publication year always appears in APA citations</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Basic Format: (Author, Year)</h4>
+                    <div class="code-block">
+                        <strong>Paraphrase:</strong><br>
+                        Smith (2024) found that students improve with practice.<br>
+                        Research shows improvement with practice (Smith, 2024).
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Direct Quotes</h4>
+                    <div class="code-block">
+                        <strong>Short quote:</strong><br>
+                        According to Smith (2024), "practice makes perfect" (p. 15).<br><br>
+                        <strong>Long quote (40+ words):</strong><br>
+                        Smith (2024) concluded:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Practice makes perfect in academic writing. Students who<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;consistently apply proper citation formats show marked<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;improvement in their overall writing quality. (p. 15)
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Multiple Authors</h4>
+                    <div class="code-block">
+                        <strong>Two authors:</strong> (Johnson & Martinez, 2024)<br>
+                        <strong>Three or more:</strong> (Smith et al., 2024)
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>No Page Numbers (websites, videos)</h4>
+                    <div class="code-block">
+                        Online sources often lack page numbers (Smith, 2024).<br>
+                        Use paragraph numbers: (Smith, 2024, para. 5).
+                    </div>
+                </div>
+            </section>
+            
+            <section id="references" class="content-section">
+                <h2 class="section-title">References Page</h2>
+                
+                <div class="checklist">
+                    <h4>Page Setup</h4>
+                    <ul>
+                        <li>Title: "References" (centered, bold)</li>
+                        <li>Start on new page</li>
+                        <li>Double-spaced throughout</li>
+                        <li>Alphabetical order by first author's last name</li>
+                        <li>Hanging indent (first line flush left, others indented 0.5")</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Journal Article with DOI</h4>
+                    <div class="code-block">
+Martinez, S. R. (2024). Digital learning strategies. <em>Educational Psychology Review</em>, <em>28</em>(3), 123-145. https://doi.org/10.1000/example
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Book</h4>
+                    <div class="code-block">
+Johnson, M. A. (2023). <em>Research methods in psychology</em> (3rd ed.). Academic Press.
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Website/Online Article</h4>
+                    <div class="code-block">
+Davis, K. (2024, March 15). Understanding student motivation. <em>Education Today</em>. https://www.educationtoday.com/student-motivation
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>💡 Title Formatting Rules</h4>
+                    <p><strong>Italicize:</strong> Book titles, journal names, website names<br>
+                    <strong>Sentence case:</strong> Only first word and proper nouns capitalized in titles</p>
+                </div>
+            </section>
+            
+            <section id="examples" class="content-section">
+                <h2 class="section-title">Citation Examples</h2>
+                
+                <div class="example-box">
+                    <h4>ICE Method for Quote Integration</h4>
+                    <p><strong>I</strong>ntroduce + <strong>C</strong>ite + <strong>E</strong>xplain</p>
+                    <div class="code-block">
+<strong>Introduce:</strong> Current research reveals important trends in online education.<br>
+<strong>Cite:</strong> According to Martinez (2024), "students in hybrid courses showed 15% higher engagement rates" (p. 42).<br>
+<strong>Explain:</strong> This data suggests that combining online and face-to-face instruction may optimize student participation and learning outcomes.
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Special Situations</h4>
+                    <div class="code-block">
+<strong>No author:</strong> ("Article Title," 2024)<br>
+<strong>No date:</strong> (Smith, n.d.)<br>
+<strong>Multiple works by same author:</strong> (Smith, 2024a) and (Smith, 2024b)<br>
+<strong>Multiple sources for one idea:</strong> (Brown, 2023; Davis, 2024; Martinez, 2023)
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>AI Tool Citation</h4>
+                    <div class="code-block">
+OpenAI. (2024). <em>ChatGPT</em> (Version 4) [Large language model]. https://chat.openai.com
+                    </div>
+                </div>
+            </section>
+            
+            <section id="mistakes" class="content-section">
+                <h2 class="section-title">Common Mistakes to Avoid</h2>
+                
+                <div class="mistake-box">
+                    <h4>🚫 Top APA Mistakes</h4>
+                    <p><span class="incorrect">Wrong:</span> (Smith) <br>
+                    <span class="correct">Right:</span> (Smith, 2024)</p>
+                    
+                    <p><span class="incorrect">Wrong:</span> (Smith & Jones 2024) <br>
+                    <span class="correct">Right:</span> (Smith & Jones, 2024)</p>
+                    
+                    <p><span class="incorrect">Wrong:</span> "This is a quote" (Smith, 2024). <br>
+                    <span class="correct">Right:</span> "This is a quote" (Smith, 2024, p. 15).</p>
+                    
+                    <p><span class="incorrect">Wrong:</span> Mixing APA and MLA styles <br>
+                    <span class="correct">Right:</span> Stay consistent with APA format</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>🧠 Memory Tricks</h4>
+                    <p><strong>APA = "Always Put Age"</strong> - Remember to include the year<br>
+                    <strong>&</strong> in parentheses, <strong>and</strong> in text<br>
+                    <strong>Hanging indent:</strong> Does it look like it's "hanging" from the first line?</p>
+                </div>
+                
+                <div class="checklist">
+                    <h4>Before You Submit</h4>
+                    <ul>
+                        <li>All in-text citations have References entries</li>
+                        <li>All References are cited in your paper</li>
+                        <li>Alphabetical order on References page</li>
+                        <li>Consistent formatting throughout</li>
+                        <li>Page numbers for all direct quotes</li>
+                        <li>Double-spaced throughout</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="help" class="content-section">
+                <h2 class="section-title">Get Help</h2>
+                
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <h4>📚 Library Help</h4>
+                        <p><strong>Schedule:</strong> Navigate system<br>
+                        <strong>Email:</strong> library@yorktech.edu<br>
+                        <strong>Phone:</strong> (803) 327-8025<br>
+                        <strong>Chat:</strong> During library hours</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <h4>🌐 Online Resources</h4>
+                        <p><strong>Citation Guides:</strong> Library website<br>
+                        <strong>Purdue OWL:</strong> owl.purdue.edu<br>
+                        <strong>APA Style Center:</strong> apastyle.apa.org<br>
+                        <strong>PASCAL Delivers:</strong> Request sources</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <h4>🔧 Citation Tools</h4>
+                        <p><strong>Recommended:</strong> Zotero, Mendeley<br>
+                        <strong>Quick tools:</strong> Knight Cite, Citation Machine<br>
+                        <strong>Database buttons:</strong> Look for "Cite" options<br>
+                        <strong>Always:</strong> Double-check generated citations</p>
+                    </div>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>💪 Remember</h4>
+                    <p>Every citation question is valid. We're here to help you succeed! When in doubt, provide complete information so readers can find your source. Consistency and completeness matter more than perfection.</p>
+                </div>
+            </section>
+        </main>
+        
+        <div class="help-section">
+            <h3>Need More Help?</h3>
+            <p>Contact the Anne Springs Close Library - We're your citation experts!</p>
+            <p><em>Updated 2024 - Based on APA 7th Edition</em></p>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sections = document.querySelectorAll('.content-section');
+            
+            // Remove previous highlights
+            document.querySelectorAll('.highlight').forEach(el => {
+                el.outerHTML = el.innerHTML;
+            });
+            
+            if (searchTerm.length < 3) return;
+            
+            sections.forEach(section => {
+                const textContent = section.textContent.toLowerCase();
+                if (textContent.includes(searchTerm)) {
+                    // Simple highlighting - you could make this more sophisticated
+                    const innerHTML = section.innerHTML;
+                    const regex = new RegExp(`(${searchTerm})`, 'gi');
+                    section.innerHTML = innerHTML.replace(regex, '<span class="highlight">$1</span>');
+                }
+            });
+        }
+        
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelector('.content-section.active').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+        
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && e.ctrlKey) {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+        });
+    </script>
+</body>
+</html>
